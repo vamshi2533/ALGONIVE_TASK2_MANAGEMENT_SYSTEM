@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TeamTask – Task Management for Small Teams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Epilogue:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════
+     AUTH SCREENS
+══════════════════════════════════════════════ -->
+<div id="auth-screen" class="auth-screen">
+
+  <!-- Background decoration -->
+  <div class="auth-bg">
+    <div class="auth-blob blob-1"></div>
+    <div class="auth-blob blob-2"></div>
+    <div class="auth-blob blob-3"></div>
+  </div>
+
+  <div class="auth-card">
+    <!-- Logo -->
+    <div class="auth-logo">
+      <div class="auth-logo-mark">
+        <span>T</span>
+      </div>
+      <span class="auth-logo-text">TeamTask</span>
+    </div>
+
+    <!-- Login Form -->
+    <div id="login-form" class="auth-form active">
+      <h2 class="auth-title">Welcome back</h2>
+      <p class="auth-sub">Sign in to your workspace</p>
+
+      <div id="login-error" class="auth-error hidden"></div>
+
+      <div class="field-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@company.com" />
+      </div>
+      <div class="field-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" />
+      </div>
+
+      <button class="auth-btn" id="login-btn">Sign In</button>
+
+      <p class="auth-switch">
+        Don't have an account? <a href="#" id="goto-signup">Create one</a>
+      </p>
+
+      <div class="auth-demo">
+        <span>Demo accounts:</span>
+        <button class="demo-pill" data-email="alice@team.com" data-pass="password123">Alice</button>
+        <button class="demo-pill" data-email="bob@team.com"   data-pass="password123">Bob</button>
+        <button class="demo-pill" data-email="carol@team.com" data-pass="password123">Carol</button>
+      </div>
+    </div>
+
+    <!-- Sign Up Form -->
+    <div id="signup-form" class="auth-form">
+      <h2 class="auth-title">Create account</h2>
+      <p class="auth-sub">Join your team's workspace</p>
+
+      <div id="signup-error" class="auth-error hidden"></div>
+
+      <div class="field-group">
+        <label>Full Name</label>
+        <input type="text" id="signup-name" placeholder="Your full name" />
+      </div>
+      <div class="field-group">
+        <label>Email</label>
+        <input type="email" id="signup-email" placeholder="you@company.com" />
+      </div>
+      <div class="field-group">
+        <label>Password</label>
+        <input type="password" id="signup-password" placeholder="Min. 6 characters" />
+      </div>
+
+      <button class="auth-btn" id="signup-btn">Create Account</button>
+
+      <p class="auth-switch">
+        Already have an account? <a href="#" id="goto-login">Sign in</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     APP SHELL (shown after login)
+══════════════════════════════════════════════ -->
+<div id="app-shell" class="hidden">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="sidebar-logo-mark">T</div>
+      <span>TeamTask</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-view="board">
+        <svg viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="9" rx="1.5"/><rect x="11" y="2" width="7" height="5" rx="1.5"/><rect x="2" y="13" width="7" height="5" rx="1.5"/><rect x="11" y="9" width="7" height="9" rx="1.5"/></svg>
+        Board
+      </a>
+      <a href="#" class="nav-item" data-view="my-tasks">
+        <svg viewBox="0 0 20 20"><path d="M4 5h12M4 10h8M4 15h10" stroke-width="1.8" stroke-linecap="round"/></svg>
+        My Tasks
+      </a>
+      <a href="#" class="nav-item" data-view="team">
+        <svg viewBox="0 0 20 20"><circle cx="8" cy="7" r="3"/><path d="M2 17c0-3.314 2.686-6 6-6"/><circle cx="14" cy="9" r="2.5"/><path d="M11 17c0-2.485 1.343-4.5 3-4.5s3 2.015 3 4.5"/></svg>
+        Team
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-user" id="sidebar-user">
+        <div class="avatar sm" id="sidebar-avatar">?</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">—</div>
+          <div class="user-role">Member</div>
+        </div>
+      </div>
+      <button class="logout-btn" id="logout-btn" title="Sign out">
+        <svg viewBox="0 0 20 20"><path d="M13 3h4a1 1 0 011 1v12a1 1 0 01-1 1h-4M9 14l4-4-4-4M13 10H3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main ── -->
+  <main class="main-area">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="menu-toggle" id="menu-toggle">
+          <svg viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+        <h1 class="page-title" id="page-title">Board</h1>
+      </div>
+      <div class="topbar-right">
+        <div id="notif-bell" class="notif-bell" title="Notifications">
+          <svg viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3l-1.5 2.5h15L16 11V8a6 6 0 00-6-6z"/><path d="M8.5 16.5a1.5 1.5 0 003 0"/></svg>
+          <span class="notif-badge hidden" id="notif-badge">0</span>
+        </div>
+        <button class="btn-primary" id="new-task-btn">+ New Task</button>
+      </div>
+    </div>
+
+    <!-- Notification Dropdown -->
+    <div class="notif-dropdown hidden" id="notif-dropdown">
+      <div class="notif-header">
+        <span>Notifications</span>
+        <button id="clear-notifs">Clear all</button>
+      </div>
+      <div id="notif-list"></div>
+    </div>
+
+    <!-- ── BOARD VIEW ── -->
+    <div id="view-board" class="view active">
+      <div class="board-columns" id="board-columns">
+        <!-- Columns rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ── MY TASKS VIEW ── -->
+    <div id="view-my-tasks" class="view">
+      <div class="view-header">
+        <div class="filter-bar">
+          <button class="filter-pill active" data-status="all">All</button>
+          <button class="filter-pill" data-status="pending">Pending</button>
+          <button class="filter-pill" data-status="in-progress">In Progress</button>
+          <button class="filter-pill" data-status="completed">Completed</button>
+        </div>
+      </div>
+      <div id="my-tasks-list" class="task-flat-list"></div>
+    </div>
+
+    <!-- ── TEAM VIEW ── -->
+    <div id="view-team" class="view">
+      <div class="team-grid" id="team-grid"></div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TASK MODAL
+══════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="task-modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 class="modal-title" id="modal-mode-label">New Task</h3>
+      <button class="modal-close" id="modal-close">✕</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="field-group">
+        <label>Task Title <span class="req">*</span></label>
+        <input type="text" id="modal-title" placeholder="What needs to be done?" maxlength="120" />
+      </div>
+
+      <div class="field-group">
+        <label>Description</label>
+        <textarea id="modal-desc" placeholder="Add more context…" rows="3"></textarea>
+      </div>
+
+      <div class="modal-row">
+        <div class="field-group">
+          <label>Assign To <span class="req">*</span></label>
+          <select id="modal-assignee"></select>
+        </div>
+        <div class="field-group">
+          <label>Priority</label>
+          <select id="modal-priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="modal-row">
+        <div class="field-group">
+          <label>Status</label>
+          <select id="modal-status">
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label>Due Date</label>
+          <input type="date" id="modal-due" />
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-ghost" id="modal-cancel">Cancel</button>
+      <button class="btn-primary" id="modal-save">Save Task</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     TASK DETAIL MODAL
+══════════════════════════════════════════════ -->
+<div class="modal-overlay hidden" id="detail-modal">
+  <div class="modal-box detail-box">
+    <div class="modal-header">
+      <h3 class="modal-title" id="detail-title">Task Details</h3>
+      <button class="modal-close" id="detail-close">✕</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+    <div class="modal-footer">
+      <button class="btn-danger"  id="detail-delete">Delete Task</button>
+      <button class="btn-primary" id="detail-edit">Edit Task</button>
+    </div>
+  </div>
+</div>
+
+<script src="auth.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
